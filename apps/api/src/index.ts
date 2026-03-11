@@ -28,7 +28,8 @@ app.use(async (c, next) => {
 
 app.post("/deploy", zValidator("json", deployJobSchema), (c) => {
 	const data = c.req.valid("json");
-	queue.add(data, { groupName: data.serverId });
+	const appId = data.applicationType === "compose" ? data.composeId : data.applicationId;
+	queue.add(data, { groupName: appId });
 	return c.json(
 		{
 			message: "Deployment Added",
